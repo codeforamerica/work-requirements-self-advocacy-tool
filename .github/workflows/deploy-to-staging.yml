@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# One staging deploy at a time: overlapping infra deploys fail on the Terraform state lock.
+concurrency:
+  group: deploy-to-staging
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy to staging
