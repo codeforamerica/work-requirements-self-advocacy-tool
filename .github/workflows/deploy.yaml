@@ -116,15 +116,16 @@ jobs:
               "config": "application"
             }
       - name: Wait on Workflow
-        uses: lucasssvaz/wait-on-workflow@676745e30db420704878817812d34d95e20a183d # v1.0.0
-        id: waiter
-        with:
-          github-token: ${{ steps.token.outputs.token }}
-          repository: codeforamerica/${{ env.INFRA_REPO }}
-          workflow: ${{ steps.dispatch.outputs.run_id }}
-      - name: Fail unless the workflow succeeded
-        if: ${{ steps.waiter.outputs.conclusion != 'success' }}
-        uses: actions/github-script@v9
-        with:
-          script: |
-            core.setFailed('Deployment workflow completed with stats: ${{ steps.waiter.outputs.conclusion }}')
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          RUN_ID: ${{ steps.dispatch.outputs.run_id }}
+        run: |
+          # GitHub's API can take a few seconds to return a run that was just dispatched,
+          # so retry until it does before watching it.
+          for attempt in $(seq 1 12); do
+            gh run view "$RUN_ID" --repo "codeforamerica/$INFRA_REPO" > /dev/null && break
+            echo "Run $RUN_ID not visible yet (attempt $attempt of 12), retrying in 5s"
+            sleep 5
+          done
+          # Fails this step unless the infra deploy succeeds.
+          gh run watch "$RUN_ID" --repo "codeforamerica/$INFRA_REPO" --exit-status --compact --interval 30
