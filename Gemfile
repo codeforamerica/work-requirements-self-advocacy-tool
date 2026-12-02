@@ -10,7 +10,7 @@ gem "propshaft"
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.7"
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", ">= 5.0"
+gem "puma", ">= 8.0.5"
 # Bundle and transpile JavaScript [https://github.com/rails/jsbundling-rails]
 gem "jsbundling-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
@@ -55,16 +55,16 @@ gem "mail", ">= 2.9.1"
 gem "mixpanel-ruby"
 gem "msgpack", ">= 1.8.5"
 gem "opentelemetry-exporter-otlp", "~> 0.37"
-gem "opentelemetry-instrumentation-all", "~> 0.101"
+gem "opentelemetry-instrumentation-all", "~> 0.102"
 gem "opentelemetry-resource-detector-aws", "~> 0.7"
 gem "opentelemetry-sdk", "~> 1.13"
 gem "ostruct"
 gem "pg-aws_rds_iam", "~> 0.8"
 gem "phonelib"
-gem "rails_semantic_logger", "~> 5.2"
+gem "rails_semantic_logger", "~> 5.3"
 gem "request_store", "~> 1.7"
 gem "valid_email2"
-gem "websocket-driver", ">= 0.8.1"
+gem "websocket-driver", ">= 0.9.1"
 gem "intercom-rails"
 
 group :development, :test do
