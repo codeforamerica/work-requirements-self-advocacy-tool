@@ -350,7 +350,7 @@ describe MixpanelService do
       MixpanelService.remove_instance_variable(:@singleton__instance__)
     end
 
-    it "does not create a tracker or send anything" do
+    it "does not create a tracker, send an event, or throw an error" do
       expect(Mixpanel::Tracker).not_to receive(:new)
       expect(Rails.logger).not_to receive(:error)
 
