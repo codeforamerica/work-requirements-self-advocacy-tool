@@ -28,7 +28,7 @@ To run the linter locally, run the following command: `bundle exec standardrb --
 
 ## Turning off Mixpanel and Datadog
 
-Each integration runs only when its setting is present. Leave the setting unset and the app makes no calls to it.
+Each integration runs only when its setting is present. Leave the environment variable unset and the app makes no calls to the integrated 3rd party service.
 
 | Integration | Runs only when this is set |
 | --- | --- |
