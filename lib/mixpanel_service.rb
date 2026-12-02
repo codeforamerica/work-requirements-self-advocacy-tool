@@ -11,18 +11,19 @@ class MixpanelService
   include Singleton
 
   def initialize
-    mixpanel_key = ENV["MIXPANEL_TOKEN"]
-    return if mixpanel_key.nil?
+    return unless self.class.enabled?
 
     @buffer = []
     @mutex = Mutex.new
 
-    @tracker = Mixpanel::Tracker.new(mixpanel_key) do |type, message|
+    @tracker = Mixpanel::Tracker.new(ENV["MIXPANEL_TOKEN"]) do |type, message|
       buffer_event_for_send(type, message)
     end
   end
 
   def run(distinct_id:, event_name:, data: {})
+    return if @tracker.nil?
+
     @tracker.track(distinct_id, event_name, data)
   rescue => err
     Rails.logger.error "Error tracking Mixpanel analytics event #{err}"
@@ -69,6 +70,12 @@ class MixpanelService
   end
 
   class << self
+    # Mixpanel runs only when MIXPANEL_TOKEN is set. This covers both the server-side
+    # events here and the browser snippet in the layout.
+    def enabled?
+      ENV["MIXPANEL_TOKEN"].present?
+    end
+
     def send_event(distinct_id:, event_name:, data: {}, record: nil, controller: nil, request: nil)
       event_data = {
         locale: I18n.locale

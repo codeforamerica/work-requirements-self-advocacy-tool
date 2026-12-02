@@ -26,6 +26,17 @@ If it's your first time setting up for local development, you will need to have 
 
 To run the linter locally, run the following command: `bundle exec standardrb --fix`. If you forget to do this, the linter will run when a pull request is opened. To ignore the linter, here is a [guide](https://github.com/standardrb/standard?tab=readme-ov-file#ignoring-errors).
 
+## Turning off Mixpanel and Datadog
+
+Each integration runs only when its setting is present. Leave the environment variable unset and the app makes no calls to the integrated 3rd party service.
+
+| Integration | Runs only when this is set |
+| --- | --- |
+| Mixpanel (server-side events and the browser snippet) | `MIXPANEL_TOKEN` |
+| Datadog (traces sent through the OpenTelemetry collector) | `OTEL_EXPORTER_OTLP_ENDPOINT` |
+
+Logs still reach Datadog through the infrastructure, which the app doesn't control.
+
 ## Testing emails
 
 To send a test email, you can deploy the application to the staging environment and send an email to a verified identity.
