@@ -64,7 +64,7 @@ gem "phonelib"
 gem "rails_semantic_logger", "~> 5.3"
 gem "request_store", "~> 1.7"
 gem "valid_email2"
-gem "websocket-driver", '>= 0.9.1'
+gem "websocket-driver", ">= 0.9.1"
 gem "intercom-rails"
 
 group :development, :test do
