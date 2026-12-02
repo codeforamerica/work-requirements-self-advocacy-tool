@@ -322,4 +322,39 @@ describe MixpanelService do
       end
     end
   end
+
+  describe ".enabled?" do
+    before do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("MIXPANEL_TOKEN").and_return("a_token")
+    end
+
+    it "is true when MIXPANEL_TOKEN is set" do
+      expect(MixpanelService.enabled?).to be true
+    end
+
+    it "is false when MIXPANEL_TOKEN is not set" do
+      allow(ENV).to receive(:[]).with("MIXPANEL_TOKEN").and_return(nil)
+
+      expect(MixpanelService.enabled?).to be false
+    end
+  end
+
+  context "when Mixpanel is disabled" do
+    before do
+      allow(MixpanelService).to receive(:enabled?).and_return(false)
+      MixpanelService.remove_instance_variable(:@singleton__instance__) if MixpanelService.instance_variable_defined?(:@singleton__instance__)
+    end
+
+    after do
+      MixpanelService.remove_instance_variable(:@singleton__instance__)
+    end
+
+    it "does not create a tracker or send anything" do
+      expect(Mixpanel::Tracker).not_to receive(:new)
+      expect(Rails.logger).not_to receive(:error)
+
+      MixpanelService.send_event(distinct_id: "abcde", event_name: "page_view")
+    end
+  end
 end
