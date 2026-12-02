@@ -97,3 +97,5 @@ group :test do
   gem "selenium-webdriver"
   gem "rspec-rails"
 end
+
+gem "addressable", ">= 2.10.0"
