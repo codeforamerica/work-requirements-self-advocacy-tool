@@ -416,6 +416,7 @@ en:
           share_form_title: Share your form and any required documents with your SNAP agency
           title: How it works
         notice_text: This isn't a SNAP application. You'll get a document to give to your SNAP agency.
+        sunset_alert_html: "<p><strong>You can use this form until December 18, 2026</strong></p><p>After that, your SNAP agency can answer your questions about the work rules.</p>"
         time_to_complete: It usually takes about 10 minutes to complete this form.
         title: Check if the SNAP work rules affect your benefits
         title_help_text_html: Some SNAP recipients need to report work or activities to keep their benefits. Answer a few questions and we'll help you understand what to give your SNAP agency.

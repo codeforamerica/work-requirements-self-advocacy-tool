@@ -416,6 +416,7 @@ es:
           share_form_title: Comparta su formulario y cualquier documento requerido con su oficina de SNAP
           title: Cómo funciona
         notice_text: Esto no es una solicitud para obtener SNAP. Recibirá un documento para compartir con su oficina de SNAP.
+        sunset_alert_html: "<p><strong>Todavía puede usar este formulario hasta el 18 de diciembre de 2026.</strong></p><p>Después de esa fecha, su oficina de SNAP podrá responder sus preguntas sobre las reglas de trabajo.</p>"
         time_to_complete: Llenar este formulario suele tomar unos 10 minutos.
         title: Verifique si las reglas de trabajo de SNAP afectan sus beneficios
         title_help_text_html: Algunas personas que reciben SNAP deben reportar su trabajo y actividades laborales para mantener sus beneficios. Responda algunas preguntas y le ayudaremos a entender qué información debe compartir con su oficina de SNAP.
