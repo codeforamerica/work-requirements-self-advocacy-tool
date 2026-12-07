@@ -574,10 +574,10 @@ GEM
     rails-i18n (8.1.0)
       i18n (>= 0.7, < 2)
       railties (>= 8.0.0, < 9)
-    rails_semantic_logger (5.3.0)
+    rails_semantic_logger (5.4.0)
       rack
       railties (>= 7.2)
-      semantic_logger (>= 5.3)
+      semantic_logger (~> 5.3)
     railties (8.1.4.1)
       actionpack (= 8.1.4.1)
       activesupport (= 8.1.4.1)
@@ -687,7 +687,7 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
-    semantic_logger (5.3.0)
+    semantic_logger (5.4.0)
       concurrent-ruby (~> 1.0)
       logger (~> 1.5)
     solid_cable (4.1.0)
@@ -740,7 +740,7 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    valid_email2 (8.0.0)
+    valid_email2 (8.1.0)
       activemodel (>= 6.0)
       mail (~> 2.5)
     warden (1.2.9)
@@ -814,7 +814,7 @@ DEPENDENCIES
   puma (>= 8.0.5)
   rails (~> 8.1.4)
   rails-controller-testing
-  rails_semantic_logger (~> 5.3)
+  rails_semantic_logger (~> 5.4)
   request_store (~> 1.7)
   rspec-rails
   rubocop-rails-omakase
