@@ -97,3 +97,5 @@ group :test do
   gem "selenium-webdriver"
   gem "rspec-rails"
 end
+
+gem "aws-sdk-core", ">= 3.263.0"
