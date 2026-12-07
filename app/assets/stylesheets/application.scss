@@ -115,10 +115,14 @@ main {
 
 }
 
-.toolbar {
+.sticky-header {
   position: sticky;
   top: 0;
   z-index: 10;
+  background-color: $color-grey-light;
+}
+
+.toolbar {
   background-color: $color-grey-light;
   padding-top: 2.5rem;
   padding-bottom: 1rem;

@@ -41,6 +41,9 @@
       <div class="flash-alerts">
         <%= render "shared/flash_alerts", flash: flash %>
       </div>
+      <%# Sticky so the toolbar, and any banner a page adds with content_for(:sticky_banner),
+          stay pinned to the top together. %>
+      <div class="sticky-header">
         <div class="toolbar">
           <%= link_to(
                 root_path,
@@ -66,6 +69,8 @@
               <% end %>
           </div>
         </div>
+        <%= yield :sticky_banner %>
+      </div>
       <%= yield %>
     </main>
 
