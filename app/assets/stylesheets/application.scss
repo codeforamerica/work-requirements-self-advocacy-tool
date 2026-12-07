@@ -115,10 +115,14 @@ main {
 
 }
 
-.toolbar {
+.sticky-header {
   position: sticky;
   top: 0;
   z-index: 10;
+  background-color: $color-grey-light;
+}
+
+.toolbar {
   background-color: $color-grey-light;
   padding-top: 2.5rem;
   padding-bottom: 1rem;
@@ -713,4 +717,23 @@ i.continue-arrow {
 
 .media--icon.narrow {
   margin-right: 0.5em;
+}
+
+.alert {
+  background-color: #140473;
+  color: white;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+
+  padding-left: clamp(1.5rem, 5vw, 6rem);
+  padding-right: clamp(1.5rem, 5vw, 6rem);
+
+  .grid__item {
+    display: flex;
+    flex-direction: row;
+  }
+
+  p {
+    margin: 0;
+  }
 }
