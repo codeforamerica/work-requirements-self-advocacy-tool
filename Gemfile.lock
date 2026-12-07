@@ -740,7 +740,7 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    valid_email2 (8.0.0)
+    valid_email2 (8.1.0)
       activemodel (>= 6.0)
       mail (~> 2.5)
     warden (1.2.9)
