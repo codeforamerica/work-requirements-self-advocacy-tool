@@ -247,7 +247,7 @@ GEM
       railties (>= 6.0.0)
     json (3.2.0)
     json-logic-rb (0.4.0)
-    jwt (3.3.0)
+    jwt (3.3.2)
       base64
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -797,6 +797,7 @@ DEPENDENCIES
   jbuilder
   jsbundling-rails
   json (>= 2.21.2)
+  jwt (>= 3.3.1)
   mail (>= 2.9.1)
   mixpanel-ruby
   msgpack (>= 1.8.5)
