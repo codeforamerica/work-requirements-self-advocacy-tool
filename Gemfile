@@ -97,3 +97,5 @@ group :test do
   gem "selenium-webdriver"
   gem "rspec-rails"
 end
+
+gem "jwt", ">= 3.3.1"
