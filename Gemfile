@@ -98,4 +98,5 @@ group :test do
   gem "rspec-rails"
 end
 
+gem "aws-sdk-core", ">= 3.263.0"
 gem "crass", ">= 1.0.9"
