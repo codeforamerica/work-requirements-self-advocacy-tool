@@ -99,3 +99,4 @@ group :test do
 end
 
 gem "aws-sdk-core", ">= 3.263.0"
+gem "crass", ">= 1.0.9"
