@@ -42,6 +42,22 @@ ARG PUPPETEER_BROWSERS_VERSION
 
 ENV PUPPETEER_CACHE_DIR="/opt/puppeteer"
 
+# The DHI base records its packages twice: in dpkg's own database, /var/lib/dpkg/status,
+# and again as one file per package in /var/lib/dpkg/status.d, the convention distroless
+# images use. apt and dpkg only maintain the first, so status.d goes stale as soon as an
+# apt step below changes a base package. Installing curl, for instance, brings openssl up
+# to the patched 3.5.10 while status.d keeps saying 3.5.9, and Inspector reports the
+# vulnerabilities of the version status.d names. Every package in status.d is also in
+# dpkg's database, so remove status.d before anything changes, leaving dpkg's database as
+# the one record of what is installed. The check fails the build if a future base image
+# lists a package only in status.d, since removing it would hide that package from scans.
+RUN for f in /var/lib/dpkg/status.d/*; do \
+      [ -f "$f" ] || continue; \
+      p=$(sed -n 's/^Package: //p' "$f"); \
+      dpkg-query -W "$p" >/dev/null 2>&1 || { echo "$p is recorded only in status.d" >&2; exit 1; }; \
+    done && \
+    rm -rf /var/lib/dpkg/status.d
+
 # Install base packages. Runtime only: libpq5 rather than libpq-dev (the headers are
 # needed to build the pg gem, not to run it), no libvips since Active Storage variant
 # processing is disabled, and no postgresql-client since db:prepare goes through the
