@@ -77,8 +77,10 @@ RUN apt-get update -qq && \
 #
 # Only the commands this image runs get linked onto the PATH: npx for the Chrome
 # install below, and yarn for the build stage. npx lives inside npm's package, so all
-# of npm comes along, but nothing here calls npm itself. The DHI image also ships
-# corepack, which is left out since package.json has no packageManager field.
+# of npm comes along, but nothing here calls npm itself, and the Chrome install step
+# deletes npm and npx once it is done with them. npm bundles its own copies of
+# packages like tar, which Inspector reports separately from Node. The DHI image also
+# ships corepack, which is left out since package.json has no packageManager field.
 COPY --from=node /usr/bin/node /usr/bin/node
 COPY --from=node /usr/lib/nodejs/npm /usr/lib/nodejs/npm
 COPY --from=node /usr/lib/nodejs/yarn /usr/lib/nodejs/yarn
@@ -103,7 +105,7 @@ RUN apt-get update -qq && \
       install chrome@$CHROME_VERSION --install-deps --path "$PUPPETEER_CACHE_DIR" && \
     apt-get install --no-install-recommends -y fonts-dejavu-core && \
     apt-get remove -y --purge fonts-liberation && \
-    rm -rf /var/lib/apt/lists /var/cache/apt/archives /root/.npm
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives /root/.npm /usr/lib/nodejs/npm /usr/bin/npx
 
 # DHI Debian images report ID=dhi (ID_LIKE=debian) since
 # https://github.com/docker-hardened-images/catalog/commit/7a65912. Amazon Inspector
