@@ -99,6 +99,17 @@ RUN apt-get update -qq && \
     apt-get remove -y --purge fonts-liberation && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives /root/.npm
 
+# DHI Debian images report ID=dhi (ID_LIKE=debian) since
+# https://github.com/docker-hardened-images/catalog/commit/7a65912. Amazon Inspector
+# does not recognize that ID and silently skips OS package scanning, so report the
+# distro as Debian. /etc/os-release is normally a symlink to /usr/lib/os-release;
+# --follow-symlinks edits the target rather than replacing the link, and the loop
+# covers the case where they are separate files.
+RUN for f in /etc/os-release /usr/lib/os-release; do \
+      if [ -e "$f" ]; then sed -i --follow-symlinks 's/^ID=.*/ID=debian/' "$f"; fi; \
+    done && \
+    grep -qx 'ID=debian' /etc/os-release
+
 # Set production environment. No PUPPETEER_SKIP_DOWNLOAD: the app depends on
 # puppeteer-core, which never fetches a browser of its own, so there is nothing to
 # skip. Grover reads PUPPETEER_EXECUTABLE_PATH itself (config/initializers/grover.rb)
