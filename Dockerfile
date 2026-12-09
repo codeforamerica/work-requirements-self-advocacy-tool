@@ -15,7 +15,7 @@ ARG RUBY_VERSION=3.4.13
 # Pinned so Node only changes in a reviewed bump: nothing updates it automatically,
 # so bump it by hand for Node security releases. DHI still rebuilds the tag in place
 # for OS-level patches, so the image digest is not fixed.
-ARG NODE_VERSION=22.23.4
+ARG NODE_VERSION=22.23.5
 
 # Chrome for Testing build that Grover drives through Puppeteer, plus the
 # @puppeteer/browsers release used to fetch it. A manual pin, independent of the
