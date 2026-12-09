@@ -131,10 +131,15 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-# Install application gems
+# Install application gems. Some gems ship their own development Gemfile.lock (cfa-styleguide
+# from git, lint_roller, unicode-emoji, including the copy vendored inside brakeman). Those
+# lockfiles pin gem versions the app never installs, but Inspector reads them and reports
+# vulnerabilities in those versions, so remove them. Nothing reads them at runtime: Bundler
+# only uses the app's own Gemfile.lock, which lives in /rails, not under BUNDLE_PATH.
 COPY .ruby-version Gemfile Gemfile.lock ./
 RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
+    find "${BUNDLE_PATH}" -name Gemfile.lock -type f -delete && \
     bundle exec bootsnap precompile --gemfile
 
 # Install node modules
