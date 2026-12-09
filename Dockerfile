@@ -183,6 +183,15 @@ RUN \
 # Final stage for app image
 FROM base
 
+# Leave the kernel headers out of the running image. The DHI -dev base ships a compiler
+# toolchain, which the build stage needs for native gems, but nothing compiles at runtime.
+# linux-libc-dev holds the kernel's userspace headers, and Inspector reports every Linux
+# kernel CVE against it -- over a thousand findings -- although a container runs the host's
+# kernel, never the one these headers describe. Purging it also removes the packages that
+# depend on it: libc6-dev, libstdc++-14-dev, g++ and build-essential. The runtime libraries
+# Ruby, Node and Chrome link against (libc6, libstdc++6 and so on) stay.
+RUN apt-get purge -y linux-libc-dev
+
 # Copy built artifacts: gems, application
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --from=build /rails /rails
