@@ -52,8 +52,14 @@ ENV PUPPETEER_CACHE_DIR="/opt/puppeteer"
 # not own, so the first apt install triggers update-ca-certificates and rewrites that
 # bundle from an empty source, breaking TLS for curl and git until the real package is
 # in place.
+#
+# Then upgrade the packages the base image already has. DHI publishes patched packages
+# to its apt repository days before it rebuilds the image tag, so without this the image
+# keeps shipping the vulnerable openssl, glibc and so on that Inspector reports. The
+# upgrade runs after ca-certificates is installed so the bundle above is already owned.
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y ca-certificates curl libjemalloc2 libpq5 passwd && \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -o Dpkg::Options::=--force-confold && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Copy Node in from the DHI Node image. Grover shells out to Puppeteer to render PDFs,
