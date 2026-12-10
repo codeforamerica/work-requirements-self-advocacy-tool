@@ -15,7 +15,7 @@ ARG RUBY_VERSION=3.4.13
 # Pinned so Node only changes in a reviewed bump: nothing updates it automatically,
 # so bump it by hand for Node security releases. DHI still rebuilds the tag in place
 # for OS-level patches, so the image digest is not fixed.
-ARG NODE_VERSION=22.23.4
+ARG NODE_VERSION=22.23.5
 
 # Chrome for Testing build that Grover drives through Puppeteer, plus the
 # @puppeteer/browsers release used to fetch it. A manual pin, independent of the
@@ -41,6 +41,22 @@ ARG CHROME_VERSION
 ARG PUPPETEER_BROWSERS_VERSION
 
 ENV PUPPETEER_CACHE_DIR="/opt/puppeteer"
+
+# The DHI base records its packages twice: in dpkg's own database, /var/lib/dpkg/status,
+# and again as one file per package in /var/lib/dpkg/status.d, the convention distroless
+# images use. apt and dpkg only maintain the first, so status.d goes stale as soon as an
+# apt step below changes a base package. Installing curl, for instance, brings openssl up
+# to the patched 3.5.10 while status.d keeps saying 3.5.9, and Inspector reports the
+# vulnerabilities of the version status.d names. Every package in status.d is also in
+# dpkg's database, so remove status.d before anything changes, leaving dpkg's database as
+# the one record of what is installed. The check fails the build if a future base image
+# lists a package only in status.d, since removing it would hide that package from scans.
+RUN for f in /var/lib/dpkg/status.d/*; do \
+      [ -f "$f" ] || continue; \
+      p=$(sed -n 's/^Package: //p' "$f"); \
+      dpkg-query -W "$p" >/dev/null 2>&1 || { echo "$p is recorded only in status.d" >&2; exit 1; }; \
+    done && \
+    rm -rf /var/lib/dpkg/status.d
 
 # Install base packages. Runtime only: libpq5 rather than libpq-dev (the headers are
 # needed to build the pg gem, not to run it), no libvips since Active Storage variant
@@ -71,8 +87,10 @@ RUN apt-get update -qq && \
 #
 # Only the commands this image runs get linked onto the PATH: npx for the Chrome
 # install below, and yarn for the build stage. npx lives inside npm's package, so all
-# of npm comes along, but nothing here calls npm itself. The DHI image also ships
-# corepack, which is left out since package.json has no packageManager field.
+# of npm comes along, but nothing here calls npm itself, and the Chrome install step
+# deletes npm and npx once it is done with them. npm bundles its own copies of
+# packages like tar, which Inspector reports separately from Node. The DHI image also
+# ships corepack, which is left out since package.json has no packageManager field.
 COPY --from=node /usr/bin/node /usr/bin/node
 COPY --from=node /usr/lib/nodejs/npm /usr/lib/nodejs/npm
 COPY --from=node /usr/lib/nodejs/yarn /usr/lib/nodejs/yarn
@@ -97,7 +115,7 @@ RUN apt-get update -qq && \
       install chrome@$CHROME_VERSION --install-deps --path "$PUPPETEER_CACHE_DIR" && \
     apt-get install --no-install-recommends -y fonts-dejavu-core && \
     apt-get remove -y --purge fonts-liberation && \
-    rm -rf /var/lib/apt/lists /var/cache/apt/archives /root/.npm
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives /root/.npm /usr/lib/nodejs/npm /usr/bin/npx
 
 # DHI Debian images report ID=dhi (ID_LIKE=debian) since
 # https://github.com/docker-hardened-images/catalog/commit/7a65912. Amazon Inspector
@@ -131,10 +149,17 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-# Install application gems
+# Install application gems. Some gems ship their own development lockfiles: Gemfile.lock
+# (cfa-styleguide from git, lint_roller, unicode-emoji, including the copy vendored inside
+# brakeman) and JavaScript ones (cfa-styleguide's yarn.lock, bourbon's package-lock.json).
+# Those lockfiles pin package versions the app never installs, but Inspector reads them and
+# reports vulnerabilities in those versions, so remove them. Nothing reads them at runtime:
+# Bundler only uses the app's own Gemfile.lock, and yarn the app's own yarn.lock, both of
+# which live in /rails, not under BUNDLE_PATH.
 COPY .ruby-version Gemfile Gemfile.lock ./
 RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
+    find "${BUNDLE_PATH}" -type f \( -name Gemfile.lock -o -name yarn.lock -o -name package-lock.json \) -delete && \
     bundle exec bootsnap precompile --gemfile
 
 # Install node modules
@@ -157,6 +182,15 @@ RUN \
 
 # Final stage for app image
 FROM base
+
+# Leave the kernel headers out of the running image. The DHI -dev base ships a compiler
+# toolchain, which the build stage needs for native gems, but nothing compiles at runtime.
+# linux-libc-dev holds the kernel's userspace headers, and Inspector reports every Linux
+# kernel CVE against it -- over a thousand findings -- although a container runs the host's
+# kernel, never the one these headers describe. Purging it also removes the packages that
+# depend on it: libc6-dev, libstdc++-14-dev, g++ and build-essential. The runtime libraries
+# Ruby, Node and Chrome link against (libc6, libstdc++6 and so on) stay.
+RUN apt-get purge -y linux-libc-dev
 
 # Copy built artifacts: gems, application
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
