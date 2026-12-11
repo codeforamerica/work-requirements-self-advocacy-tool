@@ -101,3 +101,5 @@ end
 gem "aws-sdk-core", ">= 3.263.0"
 gem "crass", ">= 1.0.9"
 gem "jwt", ">= 3.3.1"
+
+gem "action_text-trix", ">= 2.1.20"
