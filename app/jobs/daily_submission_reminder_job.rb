@@ -2,6 +2,8 @@ class DailySubmissionReminderJob < ApplicationJob
   queue_as :default
 
   def perform
+    return if ENV["SUNSET_MODE_ENABLED"] == "true"
+
     time_zone = "America/Los_Angeles"
 
     signed_at_range =

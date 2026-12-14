@@ -39,7 +39,7 @@ Logs still reach Datadog through the infrastructure, which the app doesn't contr
 
 ## Sunset mode
 
-When `SUNSET_MODE_ENABLED` is `true`, `/` and `/es` show a "form is no longer available" page and every other route returns the 404 page, except `/up` and `/robots.txt`.
+When `SUNSET_MODE_ENABLED` is `true`, `/` and `/es` show a "form is no longer available" page and every other route returns the 404 page, except `/up` and `/robots.txt`. All emails stop.
 
 To turn it on for a deployed environment:
 

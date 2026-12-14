@@ -19,6 +19,18 @@ RSpec.describe DailySubmissionReminderJob, type: :job do
       end
     end
 
+    context "when SUNSET_MODE_ENABLED is true" do
+      before do
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("SUNSET_MODE_ENABLED").and_return("true")
+      end
+
+      it "sends no emails" do
+        expect { described_class.perform_now }
+          .not_to change { [ActionMailer::Base.deliveries.count, OutgoingEmail.count] }
+      end
+    end
+
     it "finds eligible screeners and sends reminder emails" do
       expect { described_class.perform_now }
         .to change(ActionMailer::Base.deliveries, :count).by(1)
