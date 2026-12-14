@@ -8,12 +8,14 @@
         <p class="spacing-above-15">
           <%= t("general.footer.content_html") %>
         </p>
-        <p class="spacing-below-5">
-          <%= link_to t("general.privacy_policy"), privacy_policy_path %>
-        </p>
-        <p class="spacing-below-35">
-          <%= link_to t("general.about_this_website"), about_path %>
-        </p>
+        <% unless ENV["SUNSET_MODE_ENABLED"] == "true" %>
+          <p class="spacing-below-5">
+            <%= link_to t("general.privacy_policy"), privacy_policy_path %>
+          </p>
+          <p class="spacing-below-35">
+            <%= link_to t("general.about_this_website"), about_path %>
+          </p>
+        <% end %>
         <%= image_tag "cfa-logo.svg" %>
       </div>
     </div>

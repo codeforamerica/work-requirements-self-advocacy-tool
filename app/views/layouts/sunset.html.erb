@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GetBenefitsHelp</title>
+    <meta name="description" content="<%= t("views.sunset.index.meta_description") %>">
+    <%= robots_meta_tag %>
+    <% switched_locale = I18n.locale == :en ? :es : :en %>
+    <link rel="alternate" hreflang="<%= switched_locale %>" href="<%= root_path(locale: switched_locale) %>">
+    <%= favicon_link_tag image_path("favicon.png"), type: "image/png" %>
+    <%= stylesheet_link_tag "application" %>
+  </head>
+
+  <body>
+    <main>
+      <div class="toolbar">
+        <%= link_to root_path, class: "logo" do %>
+          <%= image_tag "gbh-logo.svg", alt: "GetBenefitsHelp" %>
+        <% end %>
+        <%= link_to root_path(locale: switched_locale), class: "button button--small", lang: switched_locale, hreflang: switched_locale do %>
+          <i class="button__icon--right icon-translate"></i>&nbsp;<%= t("general.switched_locale") %>
+        <% end %>
+      </div>
+      <%= yield %>
+    </main>
+
+    <footer class="footer">
+      <div class="slab">
+        <div class="grid">
+          <div class="grid__item width-two-thirds">
+            <p class="spacing-above-15 spacing-below-35"><%= t("views.sunset.index.footer_html") %></p>
+            <%= image_tag "cfa-logo.svg", alt: "Code for America" %>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
