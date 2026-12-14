@@ -149,7 +149,7 @@ GEM
       railties (>= 6.0.0)
       sass-embedded (~> 1.63)
     date (3.6.0)
-    debug (1.11.1)
+    debug (1.11.2)
       irb (~> 1.10)
       reline (>= 0.3.8)
     devise (5.0.4)
@@ -788,7 +788,7 @@ DEPENDENCIES
   crass (>= 1.0.9)
   csv
   dartsass-rails (~> 0.5.1)
-  debug
+  debug (>= 1.11.2)
   devise (~> 5.0)
   dotenv
   erb (>= 6.0.5)
