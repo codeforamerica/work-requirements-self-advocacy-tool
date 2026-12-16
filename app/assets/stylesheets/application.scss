@@ -232,6 +232,49 @@ main {
   }
 }
 
+.resources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background-color: $color-white;
+  border: 1px solid #DCD6D2;
+  border-radius: 0.5rem;
+  font-size: 1.6rem;
+  line-height: 2.2rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.2rem;
+    fill: $color-teal;
+  }
+
+  a {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: inherit;
+    font-size: 1.9rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
 hr.tight {
   margin-top: 3rem;
   margin-bottom: 3rem;

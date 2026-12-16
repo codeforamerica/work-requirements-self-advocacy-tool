@@ -810,6 +810,29 @@ en:
         research_title: Want to help us improve?
         subject: 'Reminder: Don''t forget to submit your SNAP exemption form'
         submitted_question: Have you submitted your form yet? GetBenefitsHelp does not send forms to the state.
+    sunset:
+      index:
+        agency:
+          body: Your SNAP agency can answer your questions about the work rules. For other help near you, call or text 211.
+          cta: Find your SNAP agency
+          title: Not sure if the work rules apply to you?
+        footer_html: This SNAP work rules form was built by <a href="https://www.codeforamerica.org">Code for America</a> on behalf of the people of the United States.
+        intro: This does not change your SNAP benefits. If you already filled out the form, you can still give the document you received to your SNAP agency.
+        meta_description: The SNAP work rules form is no longer available. Your SNAP agency can answer your questions about the work rules.
+        partners:
+          body: Our lessons, toolkit, and resources are available for agencies working to help people keep their benefits.
+          title: 'For agencies and partners: learn from this project'
+        resources:
+          blueprint:
+            description: Code for America’s Work Requirements Implementation Toolkit will help states comply with Medicaid and SNAP work requirements imposed by H.R. 1.
+            title: Blueprinting Medicaid Work Requirements
+          screener:
+            description: Questions from our tool, written in plain language and refined over time based on user research and feedback. Feel free to reuse or adapt them for your work.
+            title: A Human-Centered SNAP Work Requirements Screener
+          toolkit:
+            description: Guides and best practices for designing work rules tools that serve caseworkers and clients.
+            title: Work Requirements Implementation Toolkit
+        title: The SNAP work rules form is no longer available
     survey_mailer:
       send_survey:
         greeting: Hello,

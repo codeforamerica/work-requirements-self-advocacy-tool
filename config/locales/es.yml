@@ -810,6 +810,29 @@ es:
         research_title: "¿Quiere ayudarnos a mejorar?"
         subject: Recuerde enviar su formulario de exención de SNAP.
         submitted_question: "¿Ya envió su formulario? GetBenefitsHelp no envía formularios al estado."
+    sunset:
+      index:
+        agency:
+          body: Su agencia de SNAP puede responder sus preguntas sobre las reglas de trabajo. Para recibir otro tipo de ayuda cerca de usted, llame o envíe un mensaje de texto al 211.
+          cta: Encuentre su oficina de SNAP
+          title: "¿No sabe si las reglas de trabajo se aplican a usted?"
+        footer_html: Esta herramienta, que le ayuda a saber si las reglas de trabajo de SNAP afectan sus beneficios, fue desarrollada por <a href="https://www.codeforamerica.org">Code for America</a> en nombre del pueblo de los Estados Unidos.
+        intro: Esto no cambia sus beneficios de SNAP. Si ya completó el formulario, todavía puede entregar el documento que recibió a su agencia de SNAP.
+        meta_description: El formulario sobre las reglas de trabajo de SNAP ya no está disponible. Su agencia de SNAP puede responder sus preguntas sobre las reglas de trabajo.
+        partners:
+          body: Nuestros aprendizajes, guías y recursos están disponibles para las agencias que trabajan para ayudar a las personas a conservar sus beneficios.
+          title: 'Para agencias y organizaciones comunitarias: conozcan lo que aprendimos en este proyecto'
+        resources:
+          blueprint:
+            description: Guía de implementación de los requisitos de trabajo, desarrollada por Code for America para ayudar a los estados a cumplir con las disposiciones de la ley H.R. 1 sobre los requisitos de trabajo de Medicaid y SNAP.
+            title: Diseño de servicios para los requisitos de trabajo de Medicaid
+          screener:
+            description: Compartimos las preguntas de nuestra herramienta, redactadas en lenguaje claro y mejoradas a partir de lo que aprendimos durante nuestras investigaciones con usuarios. Puede usarlas o adaptarlas para su trabajo.
+            title: Una herramienta centrada en las personas para evaluar los requisitos de trabajo de SNAP
+          toolkit:
+            description: Guías y buenas prácticas para diseñar herramientas sobre las reglas de trabajo que ayudan a trabajadores sociales y personas que reciben beneficios.
+            title: Guía de implementación de los requisitos de trabajo
+        title: El formulario sobre las reglas de trabajo de SNAP ya no está disponible
     survey_mailer:
       send_survey:
         greeting: Hola,

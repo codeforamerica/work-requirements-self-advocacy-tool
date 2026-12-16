@@ -37,6 +37,19 @@ Each integration runs only when its setting is present. Leave the environment va
 
 Logs still reach Datadog through the infrastructure, which the app doesn't control.
 
+## Sunset mode
+
+When `SUNSET_MODE_ENABLED` is `true`, `/` and `/es` show a "form is no longer available" page and every other route returns the 404 page, except `/up` and `/robots.txt`. All emails stop.
+
+To turn it on for a deployed environment:
+
+1. In the [infrastructure repository](https://github.com/codeforamerica/work-requirements-self-advocacy-tool-infra), set the `TF_VAR_SUNSET_MODE_ENABLED` GitHub variable to `true` for that environment.
+2. Run the infrastructure deploy for that environment. The new value only takes effect when the ECS tasks restart.
+
+To turn it off, set the variable to `false` and deploy again.
+
+Locally, add `SUNSET_MODE_ENABLED=true` to `.env` and restart the server.
+
 ## Testing emails
 
 To send a test email, you can deploy the application to the staging environment and send an email to a verified identity.
